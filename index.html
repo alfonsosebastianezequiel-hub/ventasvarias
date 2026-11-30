@@ -413,7 +413,7 @@ body.vv-intro-done header .brand{opacity:1}
       <p class="tag" id="heroSlogan">Comprá fácil, rápido y seguro</p>
       <div class="cta">
         <a class="btn primary" href="#catalogo">Ver productos</a>
-        <a class="btn light" id="heroWa" href="#" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+        <a class="btn light" id="heroWa" href="#" target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
       </div>
     </div>
     <div class="wrap">
@@ -455,14 +455,14 @@ body.vv-intro-done header .brand{opacity:1}
   <div class="wrap">
     <div class="cols">
       <div><h3 id="ftTitle">Ventas Varias</h3><p id="ftDesc">Tienda online versátil. Comprá fácil, rápido y seguro.</p><p id="ftMeta" class="ft-meta"></p></div>
-      <div><h3>Contacto</h3><div id="ftContact" class="ft-links"><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="ftFb" href="#" target="_blank" rel="noopener">Facebook</a></div></div>
+      <div><h3>Contacto</h3><div id="ftContact" class="ft-links"><a href="https://wa.me/5492914463064" target="_blank" rel="noopener noreferrer">💬 WhatsApp: 291 446-3064</a><a href="https://www.facebook.com/profile.php?id=61592728191110" target="_blank" rel="noopener noreferrer">📘 Facebook</a></div></div>
       <div><h3>Compra</h3><p>Envíos a todo el país.<br>Todos los medios de pago.<br>Pedí por WhatsApp y coordinamos.</p></div>
     </div>
     <small id="ftCopy">© Ventas Varias · Los precios y la disponibilidad pueden cambiar sin previo aviso.</small>
   </div>
 </footer>
 
-<a class="wafab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+<a class="wafab" id="fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
   <span style="font-size:30px;line-height:1" aria-hidden="true">💬</span>
 </a>
 
@@ -727,7 +727,7 @@ function applyConfig(){
   const metaParts = [];
   if(LIVE_CFG.ubicacion){
     const locHref = mapsLink(LIVE_CFG.ubicacion_url, LIVE_CFG.ubicacion);
-    metaParts.push(`<a href="${esc(locHref)}" target="_blank" rel="noopener" title="Ver ubicación en el mapa">📍 ${esc(LIVE_CFG.ubicacion)}</a>`);
+    metaParts.push(`<a href="${esc(locHref)}" target="_blank" rel="noopener noreferrer" title="Ver ubicación en el mapa">📍 ${esc(LIVE_CFG.ubicacion)}</a>`);
   }
   if(LIVE_CFG.horarios) metaParts.push("🕒 " + esc(LIVE_CFG.horarios));
   if($("#ftMeta")){
@@ -738,7 +738,7 @@ function applyConfig(){
   const contactItems = [];
   if(waNum){
     const waDisplay = LIVE_CFG.telefono || LIVE_CFG.whatsapp;
-    contactItems.push(`<a href="${hello}" target="_blank" rel="noopener">💬 WhatsApp: ${esc(waDisplay)}</a>`);
+    contactItems.push(`<a href="${hello}" target="_blank" rel="noopener noreferrer">💬 WhatsApp: ${esc(waDisplay)}</a>`);
   }
   if(LIVE_CFG.telefono){
     const telHref = cleanTelHref(LIVE_CFG.telefono);
@@ -748,11 +748,11 @@ function applyConfig(){
     contactItems.push(`<a href="mailto:${esc(LIVE_CFG.email.trim())}">✉️ ${esc(LIVE_CFG.email.trim())}</a>`);
   }
   if(LIVE_CFG.facebook){
-    contactItems.push(`<a href="${esc(cleanUrl(LIVE_CFG.facebook))}" target="_blank" rel="noopener">📘 Facebook</a>`);
+    contactItems.push(`<a href="${esc(cleanUrl(LIVE_CFG.facebook))}" target="_blank" rel="noopener noreferrer">📘 Facebook</a>`);
   }
   if(LIVE_CFG.instagram){
     const ig = cleanInstagram(LIVE_CFG.instagram);
-    if(ig.url) contactItems.push(`<a href="${esc(ig.url)}" target="_blank" rel="noopener">📸 Instagram (${esc(ig.label)})</a>`);
+    if(ig.url) contactItems.push(`<a href="${esc(ig.url)}" target="_blank" rel="noopener noreferrer">📸 Instagram (${esc(ig.label)})</a>`);
   }
   if($("#ftContact")){
     $("#ftContact").innerHTML = contactItems.join("");
@@ -944,7 +944,7 @@ function openProduct(id){
         <div class="qty"><button id="mMinus" aria-label="Menos">−</button><b id="mQ">1</b><button id="mPlus" aria-label="Más">+</button></div></div>
       <div class="row">
         <button class="btn primary" id="mAdd">🛒 Agregar al carrito</button>
-        <a class="btn wa" id="mWa" href="#" target="_blank" rel="noopener">💬 Pedir ahora</a>
+        <a class="btn wa" id="mWa" href="#" target="_blank" rel="noopener noreferrer">💬 Pedir ahora</a>
       </div>
     </div></div>`;
 
@@ -1018,7 +1018,7 @@ function renderCart(){
   $("#cartFoot").innerHTML = `
     ${total>0?`<div class="tot"><span>Total estimado</span><span>${money(total)}</span></div>`:""}
     ${ask?'<p class="note">Algunos productos son a consultar: te confirmamos el precio por WhatsApp.</p>':""}
-    <a class="btn wa" href="${waLink(orderText(lines))}" target="_blank" rel="noopener">💬 Enviar pedido por WhatsApp</a>
+    <a class="btn wa" href="${waLink(orderText(lines))}" target="_blank" rel="noopener noreferrer">💬 Enviar pedido por WhatsApp</a>
     <button class="btn ghost" id="clear">Vaciar carrito</button>`;
 }
 
@@ -1065,6 +1065,7 @@ async function init(){
   await Promise.all([loadConfig(), loadProducts()]);
   applyConfig();
   renderCart();
+  window.__vvIntroControl?.notifyDataReady();
 }
 
 init();
@@ -1072,7 +1073,7 @@ init();
 /* ============================================================
    CONTROL DE INTRO ANIMADA VENTAS VARIAS (Barrido + Salto -> Minimiza al logo del header)
    ============================================================ */
-(function(){
+window.__vvIntroControl = (function(){
   const splash = document.getElementById("vvSplash");
   const card = document.getElementById("vvSplashCard");
   const skipBtn = document.getElementById("vvSkipIntro");
@@ -1080,11 +1081,17 @@ init();
 
   if(!splash || !card || !targetBrand){
     document.body.classList.add("vv-intro-done");
-    return;
+    return { notifyDataReady(){}, finishNow(){} };
   }
 
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MIN_DWELL_MS = 2350;
+  const MAX_WAIT_MS = 3200;
+  const startedAt = performance.now();
+
   let finished = false;
+  let minimizingStarted = false;
+  let dataReady = false;
   let minimizeTimer = null;
   let cleanupTimer = null;
 
@@ -1099,7 +1106,8 @@ init();
   }
 
   function minimizeToHeaderBrand(){
-    if(finished) return;
+    if(finished || minimizingStarted) return;
+    minimizingStarted = true;
     clearTimeout(minimizeTimer);
     splash.classList.add("minimizing");
 
@@ -1122,9 +1130,17 @@ init();
     cleanupTimer = setTimeout(completeIntro, 970);
   }
 
+  function scheduleMinimize(){
+    if(finished || minimizingStarted) return;
+    const elapsed = performance.now() - startedAt;
+    const wait = Math.max(0, MIN_DWELL_MS - elapsed);
+    clearTimeout(minimizeTimer);
+    minimizeTimer = setTimeout(minimizeToHeaderBrand, wait);
+  }
+
   if(reduced){
     completeIntro();
-    return;
+    return { notifyDataReady(){}, finishNow: completeIntro };
   }
 
   skipBtn?.addEventListener("click", completeIntro);
@@ -1132,9 +1148,17 @@ init();
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       splash.classList.add("play");
-      minimizeTimer = setTimeout(minimizeToHeaderBrand, 2550);
+      minimizeTimer = setTimeout(minimizeToHeaderBrand, MAX_WAIT_MS);
     });
   });
+
+  return {
+    notifyDataReady(){
+      dataReady = true;
+      scheduleMinimize();
+    },
+    finishNow: completeIntro
+  };
 })();
 
 </script>
