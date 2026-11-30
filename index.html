@@ -278,7 +278,7 @@ footer small{display:block;margin-top:18px;opacity:.7}
     <section class="promo reveal" id="promo">
       <div>
         <h2 id="promoTitle">Regalos para las fiestas</h2>
-        <p id="promoSub">Productos con regalo incluido y envío sin cargo. ¡Elegí a tiempo!</p>
+        <p id="promoSub">Productos seleccionados con regalo incluido y ofertas especiales. ¡Elegí a tiempo!</p>
       </div>
       <div class="count" id="count" aria-label="Cuenta regresiva">
         <div><b id="cd">0</b><small>días</small></div>
@@ -351,7 +351,7 @@ const CONFIG = {
   hero_slogan: "Comprá fácil, rápido y seguro",
   promo_activa: "SI",
   promo_titulo: "Regalos para las fiestas",
-  promo_subtitulo: "Productos con regalo incluido y envío sin cargo. ¡Elegí a tiempo!",
+  promo_subtitulo: "Productos seleccionados con regalo incluido y ofertas especiales. ¡Elegí a tiempo!",
   promo_fecha_limite: "2026-12-24",
   promo_hora_limite: "23:59",
   promo_mostrar_contador: "SI"
@@ -708,7 +708,6 @@ const gClass = p => "g" + ([...new Set(products.map(x=>x.categoria))].indexOf(p.
 function thumbHTML(p, big){
   const badges = [];
   if(p.regalo) badges.push(`<span class="badge o">🎁 ${esc(p.regalo)}</span>`);
-  if(p.envio) badges.push(`<span class="badge g">Envío sin cargo</span>`);
   if(p.dest && !p.regalo) badges.push(`<span class="badge">⭐ Destacado</span>`);
   return `<div class="thumb ${gClass(p)}" ${big?"":`data-act="view"`}>
     <span aria-hidden="true">${catIcon(p.categoria)}</span>
@@ -719,7 +718,6 @@ function thumbHTML(p, big){
 function modalGalleryHTML(p){
   const badges = [];
   if(p.regalo) badges.push(`<span class="badge o">🎁 ${esc(p.regalo)}</span>`);
-  if(p.envio) badges.push(`<span class="badge g">Envío sin cargo</span>`);
   if(p.dest && !p.regalo) badges.push(`<span class="badge">⭐ Destacado</span>`);
   const multi = p.imgs.length > 1;
   return `<div class="media">
