@@ -346,6 +346,7 @@ const CONFIG = {
   facebook: "https://www.facebook.com/profile.php?id=61592728191110",
   instagram: "",
   ubicacion: "Bahía Blanca, Buenos Aires",
+  ubicacion_url: "",
   horarios: "Lunes a Sábado de 9 a 20 hs",
   topbar_texto: "Envíos a todo el país · Todos los medios de pago · Consultas por WhatsApp",
   hero_slogan: "Comprá fácil, rápido y seguro",
@@ -403,6 +404,12 @@ function cleanUrl(v){
   const s = String(v ?? "").trim();
   if(!s) return "";
   return /^https?:\/\//i.test(s) ? s : "https://" + s;
+}
+function mapsLink(urlVal, labelVal){
+  const u = cleanUrl(urlVal);
+  if(u) return u;
+  const q = String(labelVal ?? "").trim();
+  return q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : "";
 }
 function cleanInstagram(v){
   const s = String(v ?? "").trim();
@@ -567,7 +574,10 @@ function applyConfig(){
   if($("#ftCopy")) $("#ftCopy").textContent = `© ${storeName} · Los precios y la disponibilidad pueden cambiar sin previo aviso.`;
 
   const metaParts = [];
-  if(LIVE_CFG.ubicacion) metaParts.push("📍 " + esc(LIVE_CFG.ubicacion));
+  if(LIVE_CFG.ubicacion){
+    const locHref = mapsLink(LIVE_CFG.ubicacion_url, LIVE_CFG.ubicacion);
+    metaParts.push(`<a href="${esc(locHref)}" target="_blank" rel="noopener" title="Ver ubicación en el mapa">📍 ${esc(LIVE_CFG.ubicacion)}</a>`);
+  }
   if(LIVE_CFG.horarios) metaParts.push("🕒 " + esc(LIVE_CFG.horarios));
   if($("#ftMeta")){
     $("#ftMeta").innerHTML = metaParts.join("<br>");
