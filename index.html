@@ -228,9 +228,160 @@ footer a:hover{text-decoration:underline}
 footer small{display:block;margin-top:18px;opacity:.7}
 @media(min-width:760px){footer .cols{grid-template-columns:1.4fr 1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ============================================================
+   INTRO SPLASH VENTAS VARIAS + MINIMIZACIÓN EXACTA AL LOGO DEL HEADER (FLIP)
+   ============================================================ */
+.vv-splash{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 80% 20%,rgba(247,130,27,.30) 0%,transparent 52%),
+             radial-gradient(circle at 20% 85%,rgba(29,155,191,.28) 0%,transparent 55%),
+             linear-gradient(135deg,#0D1150 0%,#14196B 55%,#1E2A9C 100%);
+  opacity:1;
+  transition:opacity .42s cubic-bezier(.22,1,.36,1),background-color .42s ease;
+  overflow:hidden;
+}
+.vv-splash.minimizing{
+  background:transparent;
+  pointer-events:none;
+}
+.vv-splash.done{
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
+}
+.vv-splash-card{
+  position:relative;
+  display:flex;align-items:center;gap:clamp(14px,3vw,26px);
+  background:#fff;
+  border-radius:30px;
+  padding:clamp(22px,4.5vw,38px) clamp(26px,5.5vw,48px);
+  box-shadow:0 28px 68px rgba(7,10,48,.48),0 0 0 1px rgba(255,255,255,.35);
+  transform-origin:center center;
+  will-change:transform,border-radius,box-shadow;
+  max-width:92vw;
+}
+.vv-splash-icons{
+  width:clamp(74px,16vw,126px);
+  height:auto;
+  flex:none;
+}
+.vv-ic-cart{
+  transform-origin:24% 52%;
+  opacity:0;
+  transform:translateX(-24px) scale(.82);
+  transition:transform .50s cubic-bezier(.16,1,.3,1),opacity .28s ease;
+}
+.vv-ic-box{
+  transform-origin:73% 47%;
+  opacity:0;
+  transform:translateY(22px) scale(.55);
+  transition:transform .52s cubic-bezier(.22,1.55,.36,1),opacity .26s ease;
+}
+.vv-splash.play .vv-ic-cart{
+  opacity:1;
+  transform:translateX(0) scale(1);
+  transition-delay:.06s;
+}
+.vv-splash.play .vv-ic-box{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition-delay:.24s;
+}
+.vv-splash-txt{
+  display:flex;flex-direction:column;min-width:0;
+}
+.vv-title-row{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(8px,1.8vw,16px);
+  font-family:'Barlow Condensed',Impact,sans-serif;
+  font-weight:800;
+  font-size:clamp(42px,9vw,78px);
+  line-height:.95;
+  color:var(--navy);
+  letter-spacing:.3px;
+}
+.vv-sweep{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:baseline;
+  padding-bottom:2px;
+}
+.vv-word{
+  display:inline-block;
+  transform:translateX(-112%);
+  opacity:0;
+  transition:transform .52s cubic-bezier(.16,1,.3,1),opacity .26s ease;
+  will-change:transform,opacity;
+}
+.vv-splash.play .vv-word-1{
+  transform:translateX(0);
+  opacity:1;
+  transition-delay:.36s;
+}
+.vv-splash.play .vv-word-2{
+  transform:translateX(0);
+  opacity:1;
+  transition-delay:.58s;
+}
+.vv-sub-pop{
+  margin-top:clamp(5px,1vw,9px);
+  font-family:'DM Sans',system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(11px,2.3vw,17px);
+  letter-spacing:clamp(2.4px,.55vw,4.6px);
+  color:var(--muted);
+  text-transform:uppercase;
+  white-space:nowrap;
+  opacity:0;
+  transform:translateY(14px) scale(.92);
+  transition:transform .50s cubic-bezier(.22,1.5,.36,1),opacity .28s ease;
+}
+.vv-splash.play .vv-sub-pop{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition-delay:.84s;
+}
+.vv-splash-skip{
+  position:fixed;right:18px;bottom:20px;z-index:10000;
+  background:rgba(255,255,255,.15);color:#fff;
+  border:1px solid rgba(255,255,255,.32);
+  padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  backdrop-filter:blur(6px);transition:opacity .25s ease;
+}
+.vv-splash-skip:hover{background:rgba(255,255,255,.26)}
+.vv-splash.minimizing .vv-splash-skip,
+.vv-splash.done .vv-splash-skip{opacity:0;pointer-events:none}
+header .brand{opacity:0;transition:opacity .20s ease}
+body.vv-intro-done header .brand{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .vv-splash,.vv-splash-card,.vv-ic-cart,.vv-ic-box,.vv-word,.vv-sub-pop,.vv-splash-skip,header .brand{
+    transition:none!important;animation:none!important;
+  }
+  .vv-ic-cart,.vv-ic-box,.vv-word,.vv-sub-pop{transform:none!important;opacity:1!important}
+}
+
 </style>
 </head>
 <body>
+<!-- Pantalla de bienvenida animada Ventas Varias con minimización al logo del header -->
+<div class="vv-splash" id="vvSplash" aria-hidden="true">
+  <div class="vv-splash-card" id="vvSplashCard">
+    <svg class="vv-splash-icons" viewBox="0 0 62 34" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="vv-ic-cart" stroke="#1D9BBF"><path d="M2 4h5l3 15h11l3-10H8"/><circle cx="12" cy="25" r="2.2"/><circle cx="20" cy="25" r="2.2"/></g>
+      <g class="vv-ic-box" stroke="#F26B3A"><path d="M37 10l8-4 8 4v10l-8 4-8-4z"/><path d="M37 10l8 4 8-4M45 14v10"/></g>
+    </svg>
+    <div class="vv-splash-txt">
+      <div class="vv-title-row">
+        <span class="vv-sweep"><span class="vv-word vv-word-1">VENTAS</span></span>
+        <span class="vv-sweep"><span class="vv-word vv-word-2">VARIAS</span></span>
+      </div>
+      <span class="vv-sub-pop">TIENDA ONLINE VERSÁTIL</span>
+    </div>
+  </div>
+  <button type="button" class="vv-splash-skip" id="vvSkipIntro">Saltar</button>
+</div>
+
 
 <div class="topbar" id="topbar">🚚 <b>Envíos a todo el país</b> · Todos los medios de pago · Consultas por WhatsApp</div>
 
@@ -917,6 +1068,75 @@ async function init(){
 }
 
 init();
+
+/* ============================================================
+   CONTROL DE INTRO ANIMADA VENTAS VARIAS (Barrido + Salto -> Minimiza al logo del header)
+   ============================================================ */
+(function(){
+  const splash = document.getElementById("vvSplash");
+  const card = document.getElementById("vvSplashCard");
+  const skipBtn = document.getElementById("vvSkipIntro");
+  const targetBrand = document.querySelector("header .brand");
+
+  if(!splash || !card || !targetBrand){
+    document.body.classList.add("vv-intro-done");
+    return;
+  }
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let finished = false;
+  let minimizeTimer = null;
+  let cleanupTimer = null;
+
+  function completeIntro(){
+    if(finished) return;
+    finished = true;
+    clearTimeout(minimizeTimer);
+    clearTimeout(cleanupTimer);
+    document.body.classList.add("vv-intro-done");
+    splash.classList.add("done");
+    splash.setAttribute("aria-hidden", "true");
+  }
+
+  function minimizeToHeaderBrand(){
+    if(finished) return;
+    clearTimeout(minimizeTimer);
+    splash.classList.add("minimizing");
+
+    const rect = targetBrand.getBoundingClientRect();
+    const cur = card.getBoundingClientRect();
+    if(!rect.width || !rect.height || !cur.width || !cur.height){
+      completeIntro();
+      return;
+    }
+
+    const scale = Math.min(rect.width / cur.width, rect.height / cur.height);
+    const dx = (rect.left + rect.width / 2) - (cur.left + cur.width / 2);
+    const dy = (rect.top + rect.height / 2) - (cur.top + cur.height / 2);
+
+    card.style.transition = "transform .64s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-radius .64s ease, padding .64s ease";
+    card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+    card.style.boxShadow = "none";
+    card.style.borderRadius = "10px";
+
+    cleanupTimer = setTimeout(completeIntro, 660);
+  }
+
+  if(reduced){
+    completeIntro();
+    return;
+  }
+
+  skipBtn?.addEventListener("click", completeIntro);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      splash.classList.add("play");
+      minimizeTimer = setTimeout(minimizeToHeaderBrand, 1550);
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
