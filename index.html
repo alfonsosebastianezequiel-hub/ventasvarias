@@ -485,11 +485,11 @@ body.vv-intro-done header .brand{opacity:1}
    CONFIGURACIÓN (respaldo local + URLs del Google Sheet)
    ============================================================ */
 const CONFIG = {
-  // Opcional: URL de Google Apps Script Web App (si la pegás acá, oculta los enlaces directos del Sheet)
-  appsScriptUrl: "",
-  // Enlaces CSV publicados (respaldo directo si appsScriptUrl está vacío)
-  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSa9SNZLuHE4Wy-sJA-e3Az9rSzsJFAMRLlux4opXBFjhX60bhLeyLRbHAXvwYiLoanRuS1FQJ0xiOs/pub?gid=0&single=true&output=csv",
-  configCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSa9SNZLuHE4Wy-sJA-e3Az9rSzsJFAMRLlux4opXBFjhX60bhLeyLRbHAXvwYiLoanRuS1FQJ0xiOs/pub?gid=175208245&single=true&output=csv",
+  // URL de Google Apps Script Web App (puente conectado al Google Sheet)
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxU0NMlzKi5hL-OFONaCpjebNGs1dR1ykAi8hsXpfuPb_cqI7ZSVf7i30pUMjoYFg6O3Q/exec",
+  // Enlaces CSV desactivados/vacíos (se usa Apps Script)
+  sheetCsvUrl: "",
+  configCsvUrl: "",
 
   // Valores de respaldo (se sobrescriben automáticamente al cargar la pestaña "Config")
   nombre_tienda: "Ventas Varias",
