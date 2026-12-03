@@ -383,6 +383,7 @@ body.vv-intro-done header .brand{opacity:1}
 </div>
 
 
+<a href="#catalogo" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Ir al catálogo</a>
 <div class="topbar" id="topbar">🚚 <b>Envíos a todo el país</b> · Todos los medios de pago · Consultas por WhatsApp</div>
 
 <header>
@@ -396,7 +397,7 @@ body.vv-intro-done header .brand{opacity:1}
         <span><span class="t1" style="display:block">VENTAS VARIAS</span><span class="t2" style="display:block">TIENDA ONLINE VERSÁTIL</span></span>
       </a>
       <div class="search"><span>🔎</span><input id="q" type="search" placeholder="Buscar productos…" aria-label="Buscar productos"></div>
-      <button class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 <span class="hide-s">Carrito</span> <span class="n" id="cartN">0</span></button>
+      <button type="button" class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 <span class="hide-s">Carrito</span> <span class="n" id="cartN">0</span></button>
     </div>
     <div class="mobsearch"><div class="search"><span>🔎</span><input id="q2" type="search" placeholder="Buscar productos…" aria-label="Buscar productos"></div></div>
   </div>
@@ -443,7 +444,7 @@ body.vv-intro-done header .brand{opacity:1}
       <div class="bar">
         <div class="chips" id="chips" role="tablist" aria-label="Categorías"></div>
         <div class="tools"><span id="resN"></span>
-          <label>Ordenar: <select id="sort"><option value="rel">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">A-Z</option></select></label>
+          <label>Ordenar: <select id="sort" aria-label="Ordenar productos"><option value="rel">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">A-Z</option></select></label>
         </div>
       </div>
       <div class="grid" id="grid" aria-live="polite"></div>
@@ -467,11 +468,11 @@ body.vv-intro-done header .brand{opacity:1}
 </a>
 
 <!-- Producto -->
-<div class="ov" id="ovP" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detalle del producto"><button class="close" data-close aria-label="Cerrar">✕</button><div id="pBody"></div></div></div>
+<div class="ov" id="ovP" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detalle del producto"><button type="button" class="close" data-close aria-label="Cerrar">✕</button><div id="pBody"></div></div></div>
 
 <!-- Carrito -->
 <div class="ov drawer" id="ovC" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-label="Carrito">
-  <button class="close" data-close aria-label="Cerrar">✕</button>
+  <button type="button" class="close" data-close aria-label="Cerrar">✕</button>
   <div class="dh"><h2>Tu pedido</h2><p class="note">Lo enviás por WhatsApp y coordinamos pago y envío.</p></div>
   <div class="lines" id="lines"></div>
   <div class="df" id="cartFoot"></div>
@@ -484,9 +485,10 @@ body.vv-intro-done header .brand{opacity:1}
    CONFIGURACIÓN (respaldo local + URLs del Google Sheet)
    ============================================================ */
 const CONFIG = {
-  // Enlace CSV publicado de la pestaña "Productos"
+  // Opcional: URL de Google Apps Script Web App (si la pegás acá, oculta los enlaces directos del Sheet)
+  appsScriptUrl: "",
+  // Enlaces CSV publicados (respaldo directo si appsScriptUrl está vacío)
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSa9SNZLuHE4Wy-sJA-e3Az9rSzsJFAMRLlux4opXBFjhX60bhLeyLRbHAXvwYiLoanRuS1FQJ0xiOs/pub?gid=0&single=true&output=csv",
-  // Enlace CSV publicado de la pestaña "Config"
   configCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSa9SNZLuHE4Wy-sJA-e3Az9rSzsJFAMRLlux4opXBFjhX60bhLeyLRbHAXvwYiLoanRuS1FQJ0xiOs/pub?gid=175208245&single=true&output=csv",
 
   // Valores de respaldo (se sobrescriben automáticamente al cargar la pestaña "Config")
@@ -802,18 +804,39 @@ function tick(){
   }
 }
 
+function applyConfigRows(rows){
+  for(const r of rows){
+    const key = String(r.clave ?? r.key ?? r.parametro ?? "").trim().toLowerCase();
+    if(!key) continue;
+    const val = r.valor !== undefined ? r.valor : (r.value ?? "");
+    LIVE_CFG[key] = String(val).trim();
+  }
+}
+
+async function loadFromAppsScript(){
+  if(!CONFIG.appsScriptUrl) return false;
+  try{
+    const res = await fetch(CONFIG.appsScriptUrl, {cache:"no-store"});
+    if(!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if(Array.isArray(data.config)) applyConfigRows(data.config);
+    if(Array.isArray(data.productos)){
+      products = data.productos.map(normalize).filter(p=>p.activo);
+      buildChips(); render();
+    }
+    return true;
+  }catch(e){
+    console.warn("Apps Script no disponible, paso a CSV directo", e);
+    return false;
+  }
+}
+
 async function loadConfig(){
   if(!CONFIG.configCsvUrl) return;
   try{
     const res = await fetch(CONFIG.configCsvUrl, {cache:"no-store"});
     if(!res.ok) throw new Error(res.status);
-    const rows = parseCSV(await res.text());
-    for(const r of rows){
-      const key = String(r.clave ?? r.key ?? r.parametro ?? "").trim().toLowerCase();
-      if(!key) continue;
-      const val = r.valor !== undefined ? r.valor : (r.value ?? "");
-      LIVE_CFG[key] = String(val).trim();
-    }
+    applyConfigRows(parseCSV(await res.text()));
   }catch(e){
     console.warn("No se pudo leer la hoja Config, uso valores de respaldo", e);
   }
@@ -851,7 +874,7 @@ async function loadProducts(){
 
 function buildChips(){
   const cats = ["Todos", ...new Set(products.map(p=>p.categoria))];
-  $("#chips").innerHTML = cats.map(c=>`<button class="chip${c===cat?" on":""}" data-cat="${esc(c)}" role="tab">${c==="Todos"?"✨":catIcon(c)} ${esc(c)}</button>`).join("");
+  $("#chips").innerHTML = cats.map(c=>`<button type="button" class="chip${c===cat?" on":""}" data-cat="${esc(c)}" role="tab" aria-selected="${c===cat}">${c==="Todos"?"✨":catIcon(c)} ${esc(c)}</button>`).join("");
 }
 
 function filtered(){
@@ -1062,7 +1085,8 @@ async function init(){
   setInterval(tick, 1000);
   skeletons();
   observe();
-  await Promise.all([loadConfig(), loadProducts()]);
+  const loadedViaScript = await loadFromAppsScript();
+  if(!loadedViaScript) await Promise.all([loadConfig(), loadProducts()]);
   applyConfig();
   renderCart();
   window.__vvIntroControl?.notifyDataReady();
